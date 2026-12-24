@@ -88,3 +88,9 @@ Use the installed Symfony UX packages before you write JavaScript:
   `<twig:ConfirmDialog>` has `bi:trash` as the default.
 - Icons: `ux_icon('bi:pencil')`. Use the `bi` set (Bootstrap Icons), and commit
   the SVG files in `assets/icons/`.
+
+Dashboard:
+
+- `src/Twig/Components/Dashboard.php` is the homepage of a logged in user. Use
+  `home/_stat.html.twig` for a number and `home/_chart.html.twig` for a chart.
+- Check the voter around each block, and count only what the user can see.
