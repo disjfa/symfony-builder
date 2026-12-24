@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Log in{% endblock %}
+
+{% block body %}
+    <h1>Logging you in</h1>
+    <p>Click the button if nothing happens.</p>
+    <form method="post" action="{{ path('app_login_check') }}" data-controller="auto-submit">
+        <input type="hidden" name="expires" value="{{ expires }}">
+        <input type="hidden" name="user" value="{{ user }}">
+        <input type="hidden" name="hash" value="{{ hash }}">
+        <button class="btn-subtle theme-primary">{{ ux_icon('bi:box-arrow-in-right') }} Log in</button>
+    </form>
+{% endblock %}

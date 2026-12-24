@@ -1,0 +1,11 @@
+<twig:ConfirmDialog
+    id="delete-{{ product.id }}"
+    title="Delete {{ product.name }}?"
+    action="{{ path('app_product_delete', {id: product.id}) }}"
+    token_id="delete{{ product.id }}"
+    label="Delete product"
+    :live="live|default(null)"
+    :args="{id: product.id}"
+>
+    <p class="mb-0">The product moves to the archive. You can restore it there.</p>
+</twig:ConfirmDialog>

@@ -1,0 +1,8 @@
+twig_extra:
+    commonmark:
+        html_input: escape
+        allow_unsafe_links: false
+        max_nesting_level: 50
+        max_delimiters_per_line: 500
+        renderer:
+            soft_break: "<br>\n"

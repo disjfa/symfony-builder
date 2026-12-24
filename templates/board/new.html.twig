@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New board{% endblock %}
+
+{% block body %}
+    <twig:Breadcrumb :items="[['Home', path('app_home')], ['Boards', path('app_board_index')], ['New board']]"/>
+
+    <h1 class="mb-5">New board</h1>
+
+    <twig:Board:Form/>
+{% endblock %}

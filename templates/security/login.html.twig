@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Log in{% endblock %}
+
+{% block body %}
+    <div class="row">
+        <div class="md:col-8 lg:col-5 mx-auto">
+            <h1>Log in</h1>
+            <p>We will email you a login link and a code. New here? This creates your account.</p>
+            {% if error|default(null) %}
+                <div class="alert theme-danger mb-5">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+            {% endif %}
+            {{ form_start(form) }}
+                {{ form_errors(form) }}
+                {{ form_row(form.email) }}
+                <button class="btn-subtle theme-primary">{{ ux_icon('bi:envelope') }} Email me a login link</button>
+            {{ form_end(form) }}
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New task{% endblock %}
+
+{% block body %}
+    <twig:Breadcrumb :items="[
+        ['Home', path('app_home')],
+        ['Boards', path('app_board_index')],
+        [board.name, path('app_board_show', {id: board.id})],
+        ['New task'],
+    ]"/>
+
+    <h1 class="mb-5">New task</h1>
+
+    <twig:Task:Form :board="board" :swimlane="swimlane"/>
+{% endblock %}

@@ -1,0 +1,3 @@
+{% if task.startDate %}
+    <span class="badge badge-subtle theme-secondary" title="Start date">{{ ux_icon('bi:calendar-plus') }} <span class="visually-hidden">Start: </span>{{ task.startDate|date('Y-m-d') }}</span>
+{% endif %}

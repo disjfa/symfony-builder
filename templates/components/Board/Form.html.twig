@@ -1,0 +1,9 @@
+<div{{ attributes }}>
+    {{ form_start(form, {attr: {'data-action': 'live#action:prevent', 'data-live-action-param': 'save'}}) }}
+        {{ form_widget(form) }}
+        <div class="d-flex gap-3">
+            <button class="btn-subtle theme-primary">{{ ux_icon('bi:check-lg') }} {{ board ? 'Update' : 'Save' }}</button>
+            <a class="btn-subtle theme-secondary" href="{{ board ? path('app_board_show', {id: board.id}) : path('app_board_index') }}">{{ ux_icon('bi:x-lg') }} Cancel</a>
+        </div>
+    {{ form_end(form) }}
+</div>

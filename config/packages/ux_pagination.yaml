@@ -1,0 +1,3 @@
+# yaml-language-server: $schema=../schema.json
+ux_pagination:
+    theme: "@UXPagination/theme/bootstrap.html.twig"

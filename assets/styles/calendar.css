@@ -1,0 +1,35 @@
+:root,
+[data-color-scheme] {
+    --fc-classic-background: var(--bg-body);
+    --fc-classic-foreground: var(--fg-body);
+    --fc-classic-faint: var(--bg-1);
+    --fc-classic-muted: var(--bg-1);
+    --fc-classic-strong: var(--bg-2);
+    --fc-classic-faint-foreground: var(--fg-3);
+    --fc-classic-muted-foreground: var(--fg-2);
+    --fc-classic-border: var(--border-color);
+    --fc-classic-strong-border: var(--border-color);
+    --fc-classic-primary: var(--primary-bg);
+    --fc-classic-primary-foreground: var(--primary-contrast);
+    --fc-classic-event: var(--primary-bg-subtle);
+    --fc-classic-event-contrast: var(--primary-fg);
+    --fc-classic-event-radius: var(--radius-7);
+    --fc-classic-event-padding: 4px;
+    --fc-classic-today: var(--bg-2);
+    --fc-classic-button: var(--secondary-bg-subtle);
+    --fc-classic-button-border: transparent;
+    --fc-classic-button-strong: var(--secondary-bg-muted);
+    --fc-classic-button-strong-border: transparent;
+    --fc-classic-button-foreground: var(--secondary-fg);
+    --fc-classic-button-radius: var(--radius-5);
+    --fc-classic-popover-radius: var(--radius-7);
+}
+
+.calendar-event {
+    cursor: pointer;
+}
+
+.calendar-event-closed {
+    text-decoration: line-through;
+    opacity: 0.6;
+}

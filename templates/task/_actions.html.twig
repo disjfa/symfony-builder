@@ -1,0 +1,11 @@
+<twig:ActionMenu label="Edit" icon="bi:pencil" href="{{ path('app_task_edit', {board: board.id, task: task.id}) }}" subject="{{ task.title }}" :link_attributes="live_action('openForm:prevent', {task: task.id})">
+    <a class="menu-item" href="{{ path('app_task_edit', {board: board.id, task: task.id}) }}" {{ live_action('openForm:prevent', {task: task.id}) }}>{{ ux_icon('bi:pencil') }} Edit</a>
+    <a class="menu-item" href="{{ path('app_task_show', {board: board.id, task: task.id}) }}">{{ ux_icon('bi:eye') }} Show</a>
+    <hr class="menu-divider">
+    {% for target in board.swimlanes|filter(target => target != task.swimlane) %}
+        <button type="button" class="menu-item" {{ live_action('move', {id: task.id, list: target.id}) }}>{{ ux_icon('bi:arrow-right') }} Move to {{ target.name }}</button>
+    {% endfor %}
+    <hr class="menu-divider">
+    <button type="button" class="menu-item theme-danger" data-bs-toggle="dialog" data-bs-target="#delete-{{ task.id }}">{{ ux_icon('bi:trash') }} Delete</button>
+</twig:ActionMenu>
+{{ include('task/_delete_dialog.html.twig', {live: 'delete'}) }}

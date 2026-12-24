@@ -1,0 +1,20 @@
+{% set can_edit = is_granted('PRODUCT_EDIT', product) %}
+{% set can_delete = is_granted('PRODUCT_DELETE', product) %}
+<twig:ActionMenu
+    label="{{ can_edit ? 'Edit' : 'Show' }}"
+    icon="{{ can_edit ? 'bi:pencil' : 'bi:eye' }}"
+    href="{{ path(can_edit ? 'app_product_edit' : 'app_product_show', {id: product.id}) }}"
+    subject="{{ product.name }}"
+>
+    {% if can_edit %}
+        <a class="menu-item" href="{{ path('app_product_edit', {id: product.id}) }}">{{ ux_icon('bi:pencil') }} Edit</a>
+    {% endif %}
+    <a class="menu-item" href="{{ path('app_product_show', {id: product.id}) }}">{{ ux_icon('bi:eye') }} Show</a>
+    {% if can_delete %}
+        <hr class="menu-divider">
+        <button type="button" class="menu-item theme-danger" data-bs-toggle="dialog" data-bs-target="#delete-{{ product.id }}">{{ ux_icon('bi:trash') }} Delete</button>
+    {% endif %}
+</twig:ActionMenu>
+{% if can_delete %}
+    {{ include('product/_delete_dialog.html.twig', {live: 'delete'}) }}
+{% endif %}

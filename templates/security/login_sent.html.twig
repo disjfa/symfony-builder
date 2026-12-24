@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Check your email{% endblock %}
+
+{% block body %}
+    <div class="row">
+        <div class="md:col-8 lg:col-5 mx-auto">
+            <h1>Check your email</h1>
+            <p>Open the link in the email, or enter the six-digit code here. Both expire in 15 minutes.</p>
+            {{ form_start(form, {action: path('app_login_code')}) }}
+                {{ form_errors(form) }}
+                {{ form_row(form.code) }}
+                <button class="btn-subtle theme-primary">{{ ux_icon('bi:box-arrow-in-right') }} Log in</button>
+                <a class="btn-subtle theme-secondary" href="{{ path('app_login') }}">{{ ux_icon('bi:arrow-left') }} Use a different address</a>
+            {{ form_end(form) }}
+        </div>
+    </div>
+{% endblock %}

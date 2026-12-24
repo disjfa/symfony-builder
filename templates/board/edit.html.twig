@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Settings of {{ board.name }}{% endblock %}
+
+{% block body %}
+    <twig:Breadcrumb :items="[
+        ['Home', path('app_home')],
+        ['Boards', path('app_board_index')],
+        [board.name, path('app_board_show', {id: board.id})],
+        ['Settings'],
+    ]"/>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-5">
+        <h1 class="mb-0">Settings of {{ board.name }}</h1>
+        <button type="button" class="btn-subtle theme-danger" data-bs-toggle="dialog" data-bs-target="#delete-{{ board.id }}">{{ ux_icon('bi:trash') }} Delete</button>
+        {{ include('board/_delete_dialog.html.twig') }}
+    </div>
+
+    <div class="row g-7">
+        <section class="lg:col-6">
+            <h2 class="fs-lg mb-3">Board</h2>
+            <twig:Board:Form :board="board"/>
+        </section>
+        <section class="lg:col-6">
+            <h2 class="fs-lg mb-3">People</h2>
+            <twig:Board:Members :board="board"/>
+        </section>
+        <section class="lg:col-6">
+            <h2 class="fs-lg mb-3">Swimlanes</h2>
+            <twig:Board:Swimlanes :board="board"/>
+        </section>
+        <section class="lg:col-6">
+            <h2 class="fs-lg mb-3">Visible fields</h2>
+            <twig:Board:Fields :board="board"/>
+        </section>
+    </div>
+{% endblock %}

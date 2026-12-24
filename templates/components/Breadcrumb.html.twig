@@ -1,0 +1,15 @@
+{% props items %}
+<nav{{ attributes.defaults({'aria-label': 'Breadcrumb', class: 'mb-5'}) }}>
+    <ol class="breadcrumb">
+        {% for item in items %}
+            <li class="breadcrumb-item">
+                {% if loop.last %}
+                    <span class="breadcrumb-link active" aria-current="page">{{ item[0] }}</span>
+                {% else %}
+                    <a class="breadcrumb-link" href="{{ item[1] }}">{{ item[0] }}</a>
+                {% endif %}
+            </li>
+            {% if not loop.last %}<li class="breadcrumb-divider" aria-hidden="true"></li>{% endif %}
+        {% endfor %}
+    </ol>
+</nav>

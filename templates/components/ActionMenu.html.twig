@@ -1,0 +1,10 @@
+{% props label, icon, href, subject, link_attributes = '' %}
+<div{{ attributes.defaults({class: 'btn-group btn-group-divider'}) }}>
+    <a class="btn-subtle btn-sm theme-primary" href="{{ href }}" aria-label="{{ label }} {{ subject }}" {{ link_attributes|raw }}>{{ ux_icon(icon) }} {{ label }}</a>
+    <button type="button" class="btn-subtle btn-sm theme-primary px-3" data-bs-toggle="menu" data-bs-strategy="fixed" data-bs-placement="bottom-end" aria-expanded="false" aria-label="More actions for {{ subject }}">
+        {{ ux_icon('bi:chevron-down') }}
+    </button>
+    <div class="menu">
+        {% block content %}{% endblock %}
+    </div>
+</div>

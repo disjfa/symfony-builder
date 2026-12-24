@@ -1,0 +1,17 @@
+nelmio_api_doc:
+    documentation:
+        openapi: 3.1.0
+        info:
+            title: Symfony Live
+            description: The scopes of an endpoint are the voter attributes that it checks.
+            version: 1.0.0
+    html_config:
+        assets_mode: bundle
+    areas:
+        default:
+            path_patterns: ["^/api/(?!doc)"]
+            security:
+                session:
+                    type: apiKey
+                    in: cookie
+                    name: PHPSESSID

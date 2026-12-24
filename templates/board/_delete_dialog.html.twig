@@ -1,0 +1,11 @@
+<twig:ConfirmDialog
+    id="delete-{{ board.id }}"
+    title="Delete {{ board.name }}?"
+    action="{{ path('app_board_delete', {id: board.id}) }}"
+    token_id="delete{{ board.id }}"
+    label="Delete board"
+    :live="live|default(null)"
+    :args="{id: board.id}"
+>
+    <p class="mb-0">The board and its tasks move to the archive. Nobody can open the board until you restore it.</p>
+</twig:ConfirmDialog>

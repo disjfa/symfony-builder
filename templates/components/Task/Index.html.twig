@@ -1,0 +1,134 @@
+{% set archived = view == 'archive' %}
+{% set date_field = {all: 'closed_at', archive: 'deleted_at'}[view]|default('updated_at') %}
+{% set date_label = {all: 'Closed at', archive: 'Deleted at'}[view]|default('Updated at') %}
+{% set columns = {title: 'Title', swimlane: 'Swimlane', due_date: 'Due', estimate: 'Estimate', (date_field): date_label} %}
+<div{{ attributes }}>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-5">
+        <nav class="nav nav-underline" aria-label="Task views">
+            {% for label, tab in {
+                Kanban: {icon: 'kanban', view: 'kanban', sort: 'swimlane', direction: 'asc'},
+                List: {icon: 'list-ul', view: 'list', sort: 'swimlane', direction: 'asc'},
+                Calendar: {icon: 'calendar3', view: 'calendar', sort: 'swimlane', direction: 'asc'},
+                All: {icon: 'stack', view: 'all', sort: 'swimlane', direction: 'asc'},
+                Archive: {icon: 'archive', view: 'archive', sort: 'deleted_at', direction: 'desc'},
+            } %}
+                {% set params = tab|filter((value, key) => key != 'icon') %}
+                {% set current = view == params.view %}
+                <a class="nav-link{{ current ? ' active' }}" href="{{ path('app_board_show', params|merge({id: board.id})) }}" {% if current %}aria-current="page"{% endif %} {{ live_action('show:prevent', params) }}>{{ ux_icon('bi:' ~ tab.icon) }} {{ label }}</a>
+            {% endfor %}
+        </nav>
+        <a class="btn-subtle theme-primary" href="{{ path('app_task_new', {board: board.id}) }}" {{ live_action('openForm:prevent') }}>{{ ux_icon('bi:plus-lg') }} New task</a>
+    </div>
+
+    {% set available_tags = this.availableTags %}
+    <div class="row g-5 mb-5 align-items-end">
+        <div class="md:col-6">
+            <label class="form-label" for="task-search">Search</label>
+            <input class="form-control" type="search" id="task-search" maxlength="100" data-model="debounce(300)|search" value="{{ search }}">
+        </div>
+        {% if available_tags %}
+            <div class="md:col-6">
+                <label class="form-label" for="task-tags">Tags</label>
+                <select class="form-control" id="task-tags" multiple data-model="tags" {{ stimulus_controller('symfony/ux-autocomplete/autocomplete') }}>
+                    {% for tag in available_tags %}
+                        <option value="{{ tag.slug }}"{{ tag.slug in tags ? ' selected' }}>{{ tag.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        {% endif %}
+    </div>
+
+    {% if not archived and view != 'calendar' %}
+        <form class="d-flex gap-3 mb-5" data-action="live#action:prevent" data-live-action-param="add">
+            <input class="form-control" maxlength="255" aria-label="Title of the new task" placeholder="Add a task to {{ this.firstSwimlane.name }}" data-model="norender|newTask" value="{{ newTask }}">
+            <button class="btn-subtle theme-primary">{{ ux_icon('bi:plus-lg') }} Add</button>
+        </form>
+    {% endif %}
+
+    {% if view == 'kanban' %}
+        <div class="kanban">
+            {% for swimlane in board.swimlanes %}
+                {% set tasks = this.kanban[swimlane.id.toString]|default([]) %}
+                <section class="kanban-swimlane" id="kanban-{{ swimlane.id }}" aria-labelledby="kanban-{{ swimlane.id }}-title">
+                    <div class="d-flex justify-content-between align-items-center gap-3 mb-3">
+                        <h2 class="fs-md mb-0" id="kanban-{{ swimlane.id }}-title">{{ swimlane.name }} <span class="badge theme-secondary">{{ tasks|length }}</span></h2>
+                        <a class="btn-subtle btn-sm theme-secondary" href="{{ path('app_task_new', {board: board.id, swimlane: swimlane.id}) }}" aria-label="New task in {{ swimlane.name }}" {{ live_action('openForm:prevent', {swimlane: swimlane.id}) }}>{{ ux_icon('bi:plus-lg') }}</a>
+                    </div>
+                    <div class="kanban-tasks" data-sortable-list="{{ swimlane.id }}" {{ stimulus_controller('sortable', {action: 'move', group: 'tasks'}) }}>
+                        {% for task in tasks %}
+                            {{ include('task/_card.html.twig') }}
+                        {% endfor %}
+                    </div>
+                    {% if swimlane.closed %}
+                        {% set params = {view: 'all', sort: 'swimlane', direction: 'desc'} %}
+                        <p class="form-text mb-0">Closed in the last week. <a href="{{ path('app_board_show', params|merge({id: board.id})) }}" {{ live_action('show:prevent', params) }}>Show all</a></p>
+                    {% endif %}
+                </section>
+            {% endfor %}
+        </div>
+    {% elseif view == 'calendar' %}
+        <div id="task-calendar" {{ stimulus_controller('calendar', {url: this.calendarUrl, month: month}) }}>
+            {{ include('home/_calendar_error.html.twig', {controller: 'calendar'}) }}
+            <div id="task-calendar-view" data-calendar-target="calendar" data-live-ignore></div>
+        </div>
+    {% else %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                <tr>
+                    {% if not archived %}<th scope="col">Done</th>{% endif %}
+                    {% for field, label in columns %}
+                        <th scope="col" aria-sort="{{ sort == field ? (direction == 'asc' ? 'ascending' : 'descending') : 'none' }}">
+                            <button type="button" class="btn-subtle btn-sm theme-secondary" {{ live_action('show', {view: view, sort: field, direction: sort == field and direction == 'asc' ? 'desc' : 'asc'}) }}>
+                                {{ label }} {{ ux_icon(sort == field ? (direction == 'asc' ? 'bi:arrow-up' : 'bi:arrow-down') : 'bi:arrow-down-up') }}
+                            </button>
+                        </th>
+                    {% endfor %}
+                    <th scope="col">Tags</th>
+                    <th scope="col">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for task in this.pagination.items %}
+                    <tr id="task-{{ task.id }}">
+                        {% if not archived %}
+                            <td><input type="checkbox" class="check" aria-label="{{ task.title }} is done" {{ live_action('toggle', {id: task.id}) }}{{ task.closed ? ' checked' }}{{ board.findFirstSwimlane(not task.closed) ? '' : ' disabled' }}></td>
+                        {% endif %}
+                        <td>
+                            {% if archived %}
+                                {{ task.title }}
+                            {% else %}
+                                <a class="{{ task.closed ? 'text-decoration-line-through' }}" href="{{ path('app_task_show', {board: board.id, task: task.id}) }}">{{ task.title }}</a>
+                            {% endif %}
+                        </td>
+                        <td>{{ task.swimlane.name }}</td>
+                        <td>{{ include('task/_due_date.html.twig') }}</td>
+                        <td>{{ include('task/_estimate.html.twig') }}</td>
+                        <td class="text-nowrap">{% set date = {all: task.closedAt, archive: task.deletedAt}[view] ?? (view == 'list' ? task.updatedAt : null) %}{{ date ? date|date('Y-m-d H:i:s') }}</td>
+                        <td>{{ include('tag/_list.html.twig', {tags: task.tags}) }}</td>
+                        <td>{{ include(archived ? 'task/_archive_actions.html.twig' : 'task/_actions.html.twig') }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="{{ columns|length + (archived ? 2 : 3) }}">{{ search or tags ? 'No tasks match your search.' : (archived ? 'The archive is empty.' : 'No tasks found.') }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {{ ux_pagination(this.pagination, {class: 'mt-5'}, showInfo: false, linkAttributes: this.pageLinkAttributes) }}
+    {% endif %}
+
+    <dialog class="dialog dialog-scrollable" id="task-form" aria-labelledby="task-form-title" data-bs-backdrop="static" {{ stimulus_controller('dialog') }} data-action="task-form:show@window->dialog#show task-form:hide@window->dialog#hide">
+        <div class="dialog-header">
+            <h2 class="dialog-title fs-lg" id="task-form-title">{{ formTask ? 'Edit ' ~ formTask.title : 'New task' }}</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+        </div>
+        <div class="dialog-body" data-dialog-target="body">
+            {% if formNumber %}
+                <twig:Task:Form :board="board" :task="formTask" :swimlane="formSwimlane" :dueDate="formDate" :inDialog="true" key="task-form-{{ formNumber }}"/>
+            {% endif %}
+        </div>
+    </dialog>
+</div>

@@ -1,0 +1,8 @@
+<div class="col-6 lg:col-3">
+    <div class="card h-100">
+        <div class="card-body">
+            <div class="fg-2 d-flex align-items-center gap-3">{{ ux_icon(icon, {class: 'flex-shrink-0'}) }} {% if url|default %}<a href="{{ url }}">{{ label }}</a>{% else %}{{ label }}{% endif %}</div>
+            <div class="fs-2xl{{ danger|default(false) ? ' fg-danger' }}">{{ value }}</div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Home{% endblock %}
+
+{% block body %}
+    {% if is_granted('IS_AUTHENTICATED') %}
+        <h1 class="mb-5">Dashboard</h1>
+
+        <twig:Dashboard/>
+    {% else %}
+        <h1>Symfony Live</h1>
+
+        <a class="btn-subtle theme-primary" href="{{ path('app_login') }}">{{ ux_icon('bi:box-arrow-in-right') }} Log in</a>
+    {% endif %}
+{% endblock %}
