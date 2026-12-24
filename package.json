@@ -1,4 +1,6 @@
 {
+    "name": "symfony-builder",
+    "private": true,
     "scripts": {
         "prepare": "vp config",
         "dev": "vp dev",
