@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit {{ task.title }}{% endblock %}
+
+{% block body %}
+    <twig:Breadcrumb :items="[
+        ['Home', path('app_home')],
+        ['Boards', path('app_board_index')],
+        [board.name, path('app_board_show', {id: board.id})],
+        [task.title, path('app_task_show', {board: board.id, task: task.id})],
+        ['Edit'],
+    ]"/>
+
+    <h1 class="mb-5">Edit {{ task.title }}</h1>
+
+    <twig:Task:Form :board="board" :task="task"/>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit {{ product.name }}{% endblock %}
+
+{% block body %}
+    <twig:Breadcrumb :items="[
+        ['Home', path('app_home')],
+        ['Products', path('app_product_index')],
+        [product.name, path('app_product_show', {id: product.id})],
+        ['Edit'],
+    ]"/>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-5">
+        <h1 class="mb-0">Edit {{ product.name }}</h1>
+        {% if is_granted('PRODUCT_DELETE', product) %}
+            <button type="button" class="btn-subtle theme-danger" data-bs-toggle="dialog" data-bs-target="#delete-{{ product.id }}">{{ ux_icon('bi:trash') }} Delete</button>
+            {{ include('product/_delete_dialog.html.twig') }}
+        {% endif %}
+    </div>
+
+    <twig:Product:Form :product="product"/>
+{% endblock %}

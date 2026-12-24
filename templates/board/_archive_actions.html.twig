@@ -1,0 +1,17 @@
+<div class="d-flex gap-3">
+    {% if is_granted('BOARD_RESTORE', board) %}
+        <button type="button" class="btn-subtle btn-sm theme-primary" aria-label="Restore {{ board.name }}" {{ live_action('restore', {id: board.id}) }}>{{ ux_icon('bi:arrow-counterclockwise') }} Restore</button>
+    {% endif %}
+    {% if is_granted('BOARD_PURGE', board) %}
+        <button type="button" class="btn-subtle btn-sm theme-danger" data-bs-toggle="dialog" data-bs-target="#purge-{{ board.id }}" aria-label="Delete {{ board.name }}">{{ ux_icon('bi:trash') }} Delete</button>
+        <twig:ConfirmDialog
+            id="purge-{{ board.id }}"
+            title="Delete {{ board.name }} permanently?"
+            live="purge"
+            :args="{id: board.id}"
+            label="Delete permanently"
+        >
+            <p class="mb-0">This also deletes all tasks of the board. You can't undo this.</p>
+        </twig:ConfirmDialog>
+    {% endif %}
+</div>

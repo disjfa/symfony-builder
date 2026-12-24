@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.json
+rate_limiter:
+    limiters:
+        login_link_email:
+            policy: sliding_window
+            limit: 3
+            interval: "15 minutes"
+        login_link_ip:
+            policy: sliding_window
+            limit: 10
+            interval: "15 minutes"
+        login_code_email:
+            policy: sliding_window
+            limit: 5
+            interval: "15 minutes"
+        login_code_ip:
+            policy: sliding_window
+            limit: 20
+            interval: "15 minutes"
+
+when@test:
+    cache:
+        pools:
+            cache.rate_limiter_test:
+                adapter: cache.adapter.filesystem
+    rate_limiter:
+        limiters:
+            login_link_email:
+                cache_pool: cache.rate_limiter_test
+            login_link_ip:
+                cache_pool: cache.rate_limiter_test
+            login_code_email:
+                cache_pool: cache.rate_limiter_test
+            login_code_ip:
+                cache_pool: cache.rate_limiter_test

@@ -1,0 +1,11 @@
+<twig:ConfirmDialog
+    id="delete-{{ task.id }}"
+    title="Delete {{ task.title }}?"
+    action="{{ path('app_task_delete', {board: board.id, task: task.id}) }}"
+    token_id="delete{{ task.id }}"
+    label="Delete task"
+    :live="live|default(null)"
+    :args="{id: task.id}"
+>
+    <p class="mb-0">The task moves to the archive. You can restore it there.</p>
+</twig:ConfirmDialog>

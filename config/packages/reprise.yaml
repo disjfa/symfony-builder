@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../schema.json
+
+asset:
+    json_manifest_path: "%kernel.project_dir%/public/build/manifest.json"
+
+when@prod:
+    reprise:
+        strict_mode: false
+
+        cache: true
+
+when@test:
+    reprise:
+        strict_mode: false

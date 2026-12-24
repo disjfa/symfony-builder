@@ -1,0 +1,25 @@
+<div{{ attributes }}>
+    <ul class="list-group mb-5">
+        {% for member in board.members %}
+            <li class="list-group-item d-flex justify-content-between align-items-center gap-3" id="member-{{ member.id }}">
+                <span class="d-flex align-items-center gap-3">
+                    <span class="avatar"><img class="avatar-img" src="{{ member.gravatarUrl }}" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer"></span>
+                    <span class="text-break">{{ member.email }}</span>
+                </span>
+                {% if board.isOwner(member) %}
+                    <span class="badge theme-secondary">Owner</span>
+                {% else %}
+                    <button type="button" class="btn-subtle btn-sm theme-danger" aria-label="Remove {{ member.email }}" data-bs-toggle="dialog" data-bs-target="#remove-{{ member.id }}">{{ ux_icon('bi:person-dash') }} Remove</button>
+                    <twig:ConfirmDialog id="remove-{{ member.id }}" title="Remove {{ member.email }}?" live="remove" :args="{id: member.id}" label="Remove person" icon="bi:person-dash">
+                        <p class="mb-0">This person can't open the board any more. The tasks stay.</p>
+                    </twig:ConfirmDialog>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+    {{ form_start(form, {attr: {'data-action': 'live#action:prevent', 'data-live-action-param': 'add'}}) }}
+        {{ form_widget(form) }}
+        <button class="btn-subtle theme-primary">{{ ux_icon('bi:person-plus') }} Add person</button>
+        <p class="form-text">The person logs in with this email address to see the board. We don't send a message yet.</p>
+    {{ form_end(form) }}
+</div>

@@ -1,0 +1,33 @@
+{% set swimlanes = board.swimlanes|slice(0) %}
+<div{{ attributes }}>
+    <ul class="list-group mb-3" {{ stimulus_controller('sortable', {action: 'move'}) }}>
+        {% for swimlane in swimlanes %}
+            {% set target = this.target(swimlane) %}
+            <li class="list-group-item d-flex flex-wrap align-items-center gap-3" id="swimlane-{{ swimlane.id }}" data-sortable-id="{{ swimlane.id }}">
+                <span class="drag-handle" aria-hidden="true">{{ ux_icon('bi:grip-vertical') }}</span>
+                <input class="form-control flex-fill w-auto" maxlength="100" aria-label="Name of {{ swimlane.name }}" data-model="norender|names[{{ swimlane.id }}]" data-action="change->live#action" data-live-action-param="rename" value="{{ swimlane.name }}">
+                <label class="d-flex align-items-center gap-3">
+                    <span class="switch"><input type="checkbox" role="switch" switch {{ live_action('toggleClosed', {id: swimlane.id}) }}{{ swimlane.closed ? ' checked' }}></span>
+                    Closed
+                </label>
+                <div class="d-flex gap-1">
+                    <button type="button" class="btn-subtle btn-sm theme-secondary" aria-label="Move {{ swimlane.name }} up" {{ loop.first ? 'disabled' : live_action('move', {id: swimlane.id, before: loop.first ? null : swimlanes[loop.index0 - 1].id}) }}>{{ ux_icon('bi:arrow-up') }}</button>
+                    <button type="button" class="btn-subtle btn-sm theme-secondary" aria-label="Move {{ swimlane.name }} down" {{ loop.last ? 'disabled' : live_action('move', {id: swimlane.id}|merge(loop.index + 1 < swimlanes|length ? {before: swimlanes[loop.index + 1].id} : {})) }}>{{ ux_icon('bi:arrow-down') }}</button>
+                    {% if target %}
+                        <button type="button" class="btn-subtle btn-sm theme-danger" aria-label="Delete {{ swimlane.name }}" data-bs-toggle="dialog" data-bs-target="#delete-{{ swimlane.id }}">{{ ux_icon('bi:trash') }} Delete</button>
+                    {% endif %}
+                </div>
+                {% if target %}
+                    <twig:ConfirmDialog id="delete-{{ swimlane.id }}" title="Delete {{ swimlane.name }}?" live="delete" :args="{id: swimlane.id}" label="Delete swimlane">
+                        <p class="mb-0">The tasks move to {{ target.name }}.</p>
+                    </twig:ConfirmDialog>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+    <form class="d-flex gap-3" data-action="live#action:prevent" data-live-action-param="add">
+        <input class="form-control" maxlength="100" aria-label="Name of the new swimlane" placeholder="New swimlane" data-model="norender|newName" value="{{ newName }}">
+        <button class="btn-subtle theme-primary">{{ ux_icon('bi:plus-lg') }} Add</button>
+    </form>
+    <p class="form-text">Tasks in a closed swimlane are finished. After a week, you find them only in the view "All".</p>
+</div>

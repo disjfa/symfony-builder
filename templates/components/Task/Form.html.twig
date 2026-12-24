@@ -1,0 +1,22 @@
+<div{{ attributes }}>
+    {{ form_start(form, {attr: {'data-action': 'live#action:prevent', 'data-live-action-param': 'save'}}) }}
+        {{ form_errors(form) }}
+        {{ form_row(form.title) }}
+        {{ form_row(form.description) }}
+        {{ form_row(form.swimlane) }}
+        <div class="row gx-5">
+            <div class="sm:col-4">{{ form_row(form.startDate) }}</div>
+            <div class="sm:col-4">{{ form_row(form.dueDate) }}</div>
+            <div class="sm:col-4">{{ form_row(form.estimate) }}</div>
+        </div>
+        {{ form_row(form.tags) }}
+        <div class="d-flex gap-3">
+            <button class="btn-subtle theme-primary">{{ ux_icon('bi:check-lg') }} {{ isNew ? 'Save' : 'Update' }}</button>
+            {% if inDialog %}
+                <button type="button" class="btn-subtle theme-secondary" data-bs-dismiss="dialog">{{ ux_icon('bi:x-lg') }} Cancel</button>
+            {% else %}
+                <a class="btn-subtle theme-secondary" href="{{ path('app_board_show', {id: board.id}) }}">{{ ux_icon('bi:x-lg') }} Cancel</a>
+            {% endif %}
+        </div>
+    {{ form_end(form) }}
+</div>

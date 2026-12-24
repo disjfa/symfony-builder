@@ -1,0 +1,3 @@
+{% if task.dueDate %}
+    <span class="badge {{ task.overdue ? 'theme-danger' : 'badge-subtle theme-secondary' }}" title="Due date">{{ ux_icon('bi:calendar-check') }} <span class="visually-hidden">{{ task.overdue ? 'Overdue' : 'Due' }}: </span>{{ task.dueDate|date('Y-m-d') }}</span>
+{% endif %}

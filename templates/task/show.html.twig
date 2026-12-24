@@ -1,0 +1,60 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ task.title }}{% endblock %}
+
+{% block body %}
+    <twig:Breadcrumb :items="[
+        ['Home', path('app_home')],
+        ['Boards', path('app_board_index')],
+        [board.name, path('app_board_show', {id: board.id})],
+        [task.title],
+    ]"/>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-5">
+        <h1 class="mb-0 text-break">{{ task.title }}</h1>
+        <div class="d-flex gap-3">
+            <a class="btn-subtle theme-primary" href="{{ path('app_task_edit', {board: board.id, task: task.id}) }}">{{ ux_icon('bi:pencil') }} Edit</a>
+            <button type="button" class="btn-subtle theme-danger" data-bs-toggle="dialog" data-bs-target="#delete-{{ task.id }}">{{ ux_icon('bi:trash') }} Delete</button>
+            {{ include('task/_delete_dialog.html.twig') }}
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table">
+            <tbody>
+                <tr>
+                    <th scope="row">Swimlane</th>
+                    <td>{{ task.swimlane.name }}</td>
+                </tr>
+                <tr>
+                    <th scope="row">Description</th>
+                    <td class="markdown">{{ task.description|default('')|markdown_to_html }}</td>
+                </tr>
+                <tr>
+                    <th scope="row">Start date</th>
+                    <td>{{ include('task/_start_date.html.twig') }}</td>
+                </tr>
+                <tr>
+                    <th scope="row">Due date</th>
+                    <td>{{ include('task/_due_date.html.twig') }}</td>
+                </tr>
+                <tr>
+                    <th scope="row">Estimate</th>
+                    <td>{{ include('task/_estimate.html.twig') }}</td>
+                </tr>
+                <tr>
+                    <th scope="row">Tags</th>
+                    <td>{{ include('tag/_list.html.twig', {tags: task.tags}) }}</td>
+                </tr>
+                <tr>
+                    <th scope="row">Created at</th>
+                    <td>{{ task.createdAt|date('Y-m-d H:i:s') }}</td>
+                </tr>
+                <tr>
+                    <th scope="row">Closed at</th>
+                    <td>{{ task.closedAt ? task.closedAt|date('Y-m-d H:i:s') : 'Open' }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

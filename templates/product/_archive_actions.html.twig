@@ -1,0 +1,17 @@
+<div class="d-flex gap-3">
+    {% if is_granted('PRODUCT_RESTORE', product) %}
+        <button type="button" class="btn-subtle btn-sm theme-primary" aria-label="Restore {{ product.name }}" {{ live_action('restore', {id: product.id}) }}>{{ ux_icon('bi:arrow-counterclockwise') }} Restore</button>
+    {% endif %}
+    {% if is_granted('PRODUCT_PURGE', product) %}
+        <button type="button" class="btn-subtle btn-sm theme-danger" data-bs-toggle="dialog" data-bs-target="#purge-{{ product.id }}" aria-label="Delete {{ product.name }}">{{ ux_icon('bi:trash') }} Delete</button>
+        <twig:ConfirmDialog
+            id="purge-{{ product.id }}"
+            title="Delete {{ product.name }} permanently?"
+            live="purge"
+            :args="{id: product.id}"
+            label="Delete permanently"
+        >
+            <p class="mb-0">You can't undo this.</p>
+        </twig:ConfirmDialog>
+    {% endif %}
+</div>

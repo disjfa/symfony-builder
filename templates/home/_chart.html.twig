@@ -1,0 +1,26 @@
+{% set has_data = rows|filter(row => row.total > 0)|length > 0 %}
+<section class="col-12">
+    <div class="card h-100">
+        <div class="card-body">
+            <h2 class="fs-lg d-flex align-items-center gap-3">{{ ux_icon(icon, {class: 'flex-shrink-0'}) }} {{ title }}</h2>
+            {% if has_data %}
+                <div class="chart" {{ stimulus_controller('chart-theme') }} {{ stimulus_action('chart-theme', 'prepare', 'chartjs:pre-connect')|stimulus_action('chart-theme', 'connected', 'chartjs:connect') }}>
+                    {{ render_chart(this.createChart(rows, 'Tasks', horizontal), {role: 'img', 'aria-label': title}) }}
+                </div>
+                <details class="mt-3">
+                    <summary class="fs-sm">Show as a table</summary>
+                    <table class="table fs-sm mb-0">
+                        <thead><tr><th scope="col">{{ name }}</th><th scope="col">Tasks</th></tr></thead>
+                        <tbody>
+                        {% for row in rows %}
+                            <tr><td>{{ row.name }}</td><td>{{ row.total }}</td></tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </details>
+            {% else %}
+                <p class="mb-0 fg-2">{{ empty }}</p>
+            {% endif %}
+        </div>
+    </div>
+</section>

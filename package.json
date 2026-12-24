@@ -1,0 +1,29 @@
+{
+    "scripts": {
+        "prepare": "vp config",
+        "dev": "vp dev",
+        "build": "vp build"
+    },
+    "dependencies": {
+        "bootstrap": "^6.0.0-alpha.2"
+    },
+    "devDependencies": {
+        "@hotwired/stimulus": "^3.0.0",
+        "@symfony/reprise": "^1.6.0",
+        "@symfony/ux-autocomplete": "file:vendor/symfony/ux-autocomplete/assets",
+        "@symfony/ux-chartjs": "file:vendor/symfony/ux-chartjs/assets",
+        "@symfony/ux-live-component": "file:vendor/symfony/ux-live-component/assets",
+        "@symfony/ux-pagination": "file:vendor/symfony/ux-pagination/assets",
+        "chart.js": "^3.4.1 || ^4.0",
+        "easymde": "^2.21.0",
+        "fullcalendar": "^7.2.0",
+        "sass-embedded": "^1.109.0",
+        "sortablejs": "^1.15.7",
+        "temporal-polyfill": "^1.0.9",
+        "tom-select": "^2.2.2",
+        "vite-plus": "1.11.1"
+    },
+    "overrides": {
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001"
+    }
+}

@@ -1,0 +1,120 @@
+@import "tom-select/dist/css/tom-select.css";
+
+.ts-wrapper.form-control {
+    --ts-pr-min: var(--control-padding-x);
+    padding: 0;
+}
+
+.ts-wrapper.form-control .ts-control,
+.ts-wrapper.form-control.single.input-active .ts-control {
+    gap: 0.25rem;
+    align-items: center;
+    padding: var(--control-padding-y) var(--control-padding-x);
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.ts-wrapper.form-control .ts-control,
+.ts-wrapper.form-control .ts-control input {
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+}
+
+.ts-wrapper.form-control .ts-control input::placeholder {
+    color: var(--control-placeholder-color);
+}
+
+.ts-wrapper.form-control.disabled {
+    background-color: var(--control-disabled-bg);
+}
+
+.ts-wrapper.form-control.single {
+    --ts-pr-caret: calc(var(--control-padding-x) * 3);
+    background-image: var(--control-select-bg);
+    background-repeat: no-repeat;
+    background-position: var(--control-select-bg-position);
+    background-size: var(--control-select-bg-size);
+}
+
+[data-bs-theme="dark"] .ts-wrapper.form-control.single {
+    background-image: var(--control-select-bg-dark);
+}
+
+.ts-wrapper.form-control.multi {
+    --ts-item-height: 1.5rem;
+}
+
+.ts-wrapper.form-control.multi.has-items .ts-control {
+    padding-block: calc(
+        (var(--control-min-height) - var(--ts-item-height)) / 2 - var(--control-border-width)
+    );
+}
+
+.ts-wrapper.form-control.multi .ts-control > .item {
+    gap: 0.25rem;
+    height: var(--ts-item-height);
+    padding: 0 0.625rem;
+    margin: 0;
+    font-size: var(--font-size-sm);
+    color: var(--fg-body);
+    background: var(--bg-2);
+    border: 0;
+    border-radius: var(--radius-pill);
+}
+
+.ts-wrapper.form-control.multi .ts-control > .item.active {
+    color: var(--primary-contrast);
+    background: var(--primary-bg);
+}
+
+.ts-wrapper.form-control.multi .item .remove {
+    padding: 0 0.5rem 0 0.125rem;
+    margin: 0;
+    border: 0;
+    opacity: 0.65;
+}
+
+.ts-wrapper.form-control.multi .item .remove:hover {
+    background: none;
+    opacity: 1;
+}
+
+.ts-wrapper .ts-dropdown {
+    z-index: var(--z-menu);
+    padding: 0.25rem;
+    margin-top: 0.25rem;
+    font-size: var(--font-size-sm);
+    line-height: inherit;
+    color: var(--fg-body);
+    background: var(--bg-body);
+    border: var(--border-width) solid var(--border-color-translucent);
+    border-radius: var(--radius-7);
+    box-shadow: var(--box-shadow-lg);
+}
+
+.ts-wrapper
+    .ts-dropdown
+    :is(.option, .create, .no-results, .no-more-results, .loading-more-results, .optgroup-header) {
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-5);
+}
+
+.ts-wrapper
+    .ts-dropdown
+    :is(.create, .no-results, .no-more-results, .loading-more-results, .optgroup-header) {
+    color: var(--fg-3);
+    background: none;
+}
+
+.ts-wrapper .ts-dropdown .active {
+    color: var(--fg-body);
+    background: var(--bg-1);
+}
+
+.ts-wrapper .ts-dropdown [data-selectable] .highlight {
+    font-weight: var(--font-weight-semibold);
+    background: none;
+}

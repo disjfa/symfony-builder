@@ -1,0 +1,12 @@
+{% set can_edit = is_granted('BOARD_EDIT', board) %}
+<twig:ActionMenu label="Open" icon="bi:eye" href="{{ path('app_board_show', {id: board.id}) }}" subject="{{ board.name }}">
+    <a class="menu-item" href="{{ path('app_board_show', {id: board.id}) }}">{{ ux_icon('bi:eye') }} Open</a>
+    {% if can_edit %}
+        <a class="menu-item" href="{{ path('app_board_edit', {id: board.id}) }}">{{ ux_icon('bi:gear') }} Settings</a>
+        <hr class="menu-divider">
+        <button type="button" class="menu-item theme-danger" data-bs-toggle="dialog" data-bs-target="#delete-{{ board.id }}">{{ ux_icon('bi:trash') }} Delete</button>
+    {% endif %}
+</twig:ActionMenu>
+{% if can_edit %}
+    {{ include('board/_delete_dialog.html.twig', {live: 'delete'}) }}
+{% endif %}

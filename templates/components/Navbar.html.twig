@@ -1,0 +1,17 @@
+<nav{{ attributes.defaults({class: 'navbar md:navbar-expand bg-1 sticky-top', 'aria-label': 'Main'}) }}>
+    <div class="container">
+        <a class="navbar-brand" href="{{ path('app_home') }}">Symfony Live</a>
+        <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#main-menu" aria-controls="main-menu" aria-label="Open menu">
+            <span class="navbar-toggler-icon" aria-hidden="true"></span>
+        </button>
+        <dialog class="drawer drawer-end" id="main-menu" tabindex="-1" aria-labelledby="main-menu-title">
+            <div class="drawer-header">
+                <h2 class="drawer-title fs-lg" id="main-menu-title">Menu</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close menu"></button>
+            </div>
+            <div class="drawer-body">
+                {{ this.menu.render|raw }}
+            </div>
+        </dialog>
+    </div>
+</nav>

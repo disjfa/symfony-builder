@@ -1,0 +1,21 @@
+{% props id, title, label, icon = 'bi:trash', live = null, args = {}, action = null, token_id = null %}
+<dialog{{ attributes.defaults({class: 'dialog'}) }} id="{{ id }}" aria-labelledby="{{ id }}-title">
+    <div class="dialog-header">
+        <h2 class="dialog-title fs-lg" id="{{ id }}-title">{{ title }}</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+    </div>
+    <div class="dialog-body">
+        {% block content %}{% endblock %}
+    </div>
+    <div class="dialog-footer">
+        <button type="button" class="btn-subtle theme-secondary" data-bs-dismiss="dialog" autofocus>{{ ux_icon('bi:x-lg') }} Cancel</button>
+        {% if live %}
+            <button type="button" class="btn-subtle theme-danger" data-bs-dismiss="dialog" {{ live_action(live, args) }}>{{ ux_icon(icon) }} {{ label }}</button>
+        {% else %}
+            <form method="post" action="{{ action }}">
+                <input type="hidden" name="_token" value="{{ csrf_token(token_id) }}">
+                <button class="btn-subtle theme-danger">{{ ux_icon(icon) }} {{ label }}</button>
+            </form>
+        {% endif %}
+    </div>
+</dialog>

@@ -1,0 +1,13 @@
+<div{{ attributes }}>
+    <ul class="list-group mb-3">
+        {% for field, label in this.labels %}
+            <li class="list-group-item">
+                <label class="d-flex align-items-center gap-3">
+                    <span class="switch"><input type="checkbox" role="switch" switch {{ live_action('toggle', {field: field}) }}{{ board.isFieldVisible(field) ? ' checked' }}></span>
+                    {{ label }}
+                </label>
+            </li>
+        {% endfor %}
+    </ul>
+    <p class="form-text">These fields are on the cards of the kanban view. An empty field is not shown.</p>
+</div>

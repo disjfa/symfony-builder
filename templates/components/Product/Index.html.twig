@@ -1,0 +1,77 @@
+{% set date_field = archived ? 'deleted_at' : 'updated_at' %}
+<div{{ attributes }}>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-5">
+        <nav class="nav nav-underline" aria-label="Product lists">
+            {% for label, params in {
+                Active: {archived: 0, sort: 'name', direction: 'asc'},
+                Archive: {archived: 1, sort: 'deleted_at', direction: 'desc'},
+            } %}
+                {% set current = archived == params.archived %}
+                <a class="nav-link{{ current ? ' active' }}" href="{{ path('app_product_index', params) }}" {% if current %}aria-current="page"{% endif %} {{ live_action('show:prevent', params) }}>{{ ux_icon(params.archived ? 'bi:archive' : 'bi:list-ul') }} {{ label }}</a>
+            {% endfor %}
+        </nav>
+        <a class="btn-subtle theme-primary" href="{{ path('app_product_new') }}">{{ ux_icon('bi:plus-lg') }} New product</a>
+    </div>
+
+    {% set available_tags = this.availableTags %}
+    <div class="row g-5 mb-5">
+        <div class="md:col-6">
+            <label class="form-label" for="product-search">Search</label>
+            <input class="form-control" type="search" id="product-search" maxlength="100" data-model="debounce(300)|search" value="{{ search }}">
+        </div>
+        {% if available_tags %}
+            <div class="md:col-6">
+                <label class="form-label" for="product-tags">Tags</label>
+                <select class="form-control" id="product-tags" multiple data-model="tags" {{ stimulus_controller('symfony/ux-autocomplete/autocomplete') }}>
+                    {% for tag in available_tags %}
+                        <option value="{{ tag.slug }}"{{ tag.slug in tags ? ' selected' }}>{{ tag.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+            <tr>
+                {% for field, label in {name: 'Name', content: 'Content', created_at: 'Created at', (date_field): archived ? 'Deleted at' : 'Updated at'} %}
+                    <th scope="col" aria-sort="{{ sort == field ? (direction == 'asc' ? 'ascending' : 'descending') : 'none' }}">
+                        <button type="button" class="btn-subtle btn-sm theme-secondary" {{ live_action('show', {archived: archived ? 1 : 0, sort: field, direction: sort == field and direction == 'asc' ? 'desc' : 'asc'}) }}>
+                            {{ label }} {{ ux_icon(sort == field ? (direction == 'asc' ? 'bi:arrow-up' : 'bi:arrow-down') : 'bi:arrow-down-up') }}
+                        </button>
+                    </th>
+                {% endfor %}
+                <th scope="col">Tags</th>
+                <th scope="col">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for product in this.pagination.items %}
+                <tr id="product-{{ product.id }}">
+                    <td>
+                        {% if archived %}
+                            {{ product.name }}
+                        {% else %}
+                            <a href="{{ path('app_product_show', {id: product.id}) }}">{{ product.name }}</a>
+                        {% endif %}
+                    </td>
+                    <td><div class="markdown markdown-short">{{ product.content|default('')|markdown_to_html }}</div></td>
+                    <td class="text-nowrap">{{ product.createdAt|date('Y-m-d H:i:s') }}</td>
+                    <td class="text-nowrap">{{ (archived ? product.deletedAt : product.updatedAt)|date('Y-m-d H:i:s') }}</td>
+                    <td>{{ include('tag/_list.html.twig', {tags: product.tags}) }}</td>
+                    <td>
+                        {{ include(archived ? 'product/_archive_actions.html.twig' : 'product/_actions.html.twig') }}
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="6">{{ search or tags ? 'No products match your search.' : (archived ? 'The archive is empty.' : 'No products found.') }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {{ ux_pagination(this.pagination, {class: 'mt-5'}, showInfo: false, linkAttributes: this.pageLinkAttributes) }}
+</div>

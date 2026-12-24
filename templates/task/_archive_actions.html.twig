@@ -1,0 +1,17 @@
+<div class="d-flex gap-3">
+    {% if is_granted('TASK_RESTORE', task) %}
+        <button type="button" class="btn-subtle btn-sm theme-primary" aria-label="Restore {{ task.title }}" {{ live_action('restore', {id: task.id}) }}>{{ ux_icon('bi:arrow-counterclockwise') }} Restore</button>
+    {% endif %}
+    {% if is_granted('TASK_PURGE', task) %}
+        <button type="button" class="btn-subtle btn-sm theme-danger" data-bs-toggle="dialog" data-bs-target="#purge-{{ task.id }}" aria-label="Delete {{ task.title }}">{{ ux_icon('bi:trash') }} Delete</button>
+        <twig:ConfirmDialog
+            id="purge-{{ task.id }}"
+            title="Delete {{ task.title }} permanently?"
+            live="purge"
+            :args="{id: task.id}"
+            label="Delete permanently"
+        >
+            <p class="mb-0">You can't undo this.</p>
+        </twig:ConfirmDialog>
+    {% endif %}
+</div>

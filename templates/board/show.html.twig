@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ board.name }}{% endblock %}
+
+{% block body %}
+    <twig:Breadcrumb :items="[['Home', path('app_home')], ['Boards', path('app_board_index')], [board.name]]"/>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-5">
+        <h1 class="mb-0">{{ board.name }}</h1>
+        {% if is_granted('BOARD_EDIT', board) %}
+            <a class="btn-subtle theme-secondary" href="{{ path('app_board_edit', {id: board.id}) }}">{{ ux_icon('bi:gear') }} Settings</a>
+        {% endif %}
+    </div>
+    {% if board.description %}
+        <div class="markdown mb-5">{{ board.description|default('')|markdown_to_html }}</div>
+    {% endif %}
+
+    <twig:Task:Index :board="board"/>
+{% endblock %}

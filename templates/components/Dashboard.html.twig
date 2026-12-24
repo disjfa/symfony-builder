@@ -1,0 +1,27 @@
+<div{{ attributes }}>
+    <div class="row g-5 mb-5" id="dashboard-stats">
+        {% if is_granted('BOARD_MANAGE') %}
+            {{ include('home/_stat.html.twig', {icon: 'bi:list-check', label: 'Open tasks', value: this.openTasks, url: path('app_board_index')}) }}
+            {{ include('home/_stat.html.twig', {icon: 'bi:exclamation-triangle', label: 'Overdue', value: this.overdueTasks, danger: this.overdueTasks > 0}) }}
+            {{ include('home/_stat.html.twig', {icon: 'bi:calendar-check', label: 'Due in the next 7 days', value: this.tasksDueSoon}) }}
+        {% endif %}
+        {% if is_granted('PRODUCT_MANAGE') %}
+            {{ include('home/_stat.html.twig', {icon: 'bi:box-seam', label: 'Products', value: this.products, url: path('app_product_index')}) }}
+        {% endif %}
+    </div>
+
+    <div class="row g-5">
+        <section class="lg:col-6" aria-label="Calendar" {{ stimulus_controller('agenda', {url: path('app_calendar')}) }}>
+            {{ include('home/_calendar_error.html.twig', {controller: 'agenda'}) }}
+            <div data-agenda-target="calendar"></div>
+        </section>
+        <div class="lg:col-6">
+            <div class="row g-5">
+                {% if is_granted('BOARD_MANAGE') %}
+                    {{ include('home/_chart.html.twig', {icon: 'bi:bar-chart', title: 'Open tasks per board', name: 'Board', rows: this.openTasksPerBoard, horizontal: true, empty: 'You have no open tasks.'}) }}
+                    {{ include('home/_chart.html.twig', {icon: 'bi:check2-circle', title: 'Closed tasks per week', name: 'Week of', rows: this.closedTasksPerWeek, horizontal: false, empty: 'No tasks were closed in the last 8 weeks.'}) }}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>

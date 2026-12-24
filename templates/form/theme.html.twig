@@ -1,0 +1,133 @@
+{% use 'bootstrap_5_layout.html.twig' %}
+
+{%- block choice_widget_collapsed -%}
+    {%- set attr = attr|merge({class: (attr.class|default('') ~ ' form-control')|trim}) -%}
+    {{- parent() -}}
+{%- endblock choice_widget_collapsed -%}
+
+{%- block form_widget_simple -%}
+    {%- if type|default('') == 'range' -%}
+        {%- set required = false -%}
+        {%- set attr = attr|merge({class: (attr.class|default('') ~ ' form-range-input')|trim}) -%}
+        <div class="form-range">
+            <input type="range" {{ block('widget_attributes') }}{% if value is not empty %} value="{{ value }}"{% endif %}>
+        </div>
+    {%- else -%}
+        {{- parent() -}}
+    {%- endif -%}
+{%- endblock form_widget_simple -%}
+
+{%- block checkbox_widget -%}
+    {%- set check_type = 'checkbox' -%}
+    {%- set check_class = 'check' -%}
+    {{- block('check_widget') -}}
+{%- endblock checkbox_widget -%}
+
+{%- block radio_widget -%}
+    {%- set check_type = 'radio' -%}
+    {%- set check_class = 'radio' -%}
+    {{- block('check_widget') -}}
+{%- endblock radio_widget -%}
+
+{%- block check_widget -%}
+    {%- set parent_label_class = parent_label_class|default(label_attr.class|default('')) -%}
+    {%- set is_button = 'btn-check' in attr.class|default('') -%}
+    {%- set is_switch = 'checkbox-switch' in parent_label_class -%}
+    {%- if is_button -%}
+        {%- set attr = attr|merge({class: attr.class|replace({'btn-check': ''})|trim}) -%}
+    {%- elseif is_switch -%}
+        {%- set attr = attr|merge({role: 'switch', switch: true}) -%}
+    {%- else -%}
+        {%- set attr = attr|merge({class: (attr.class|default('') ~ ' ' ~ check_class)|trim}) -%}
+    {%- endif -%}
+    {%- set input -%}
+        <input type="{{ check_type }}" {{ block('widget_attributes') }}{% if value is defined %} value="{{ value }}"{% endif %}{% if checked %} checked="checked"{% endif %}>
+    {%- endset -%}
+    {%- if is_button -%}
+        {{- form_label(form, null, {widget: input, is_button: true}) -}}
+    {%- else -%}
+        <div class="form-field{{ '-inline' in parent_label_class ? ' d-inline-grid me-5' }}">
+            {%- if is_switch %}<div class="switch">{{ input }}</div>{% else %}{{ input }}{% endif -%}
+            {{- form_label(form, null, {widget: '', is_button: false}) -}}
+        </div>
+    {%- endif -%}
+{%- endblock check_widget -%}
+
+{%- block button_widget -%}
+    {%- set attr = attr|merge({class: attr.class|default('btn-subtle theme-secondary')}) -%}
+    <button type="{{ type|default('button') }}" {{ block('button_attributes') }}>
+        {{- block('form_label_content') -}}
+    </button>
+{%- endblock button_widget -%}
+
+{%- block submit_widget -%}
+    {%- set type = type|default('submit') -%}
+    {%- set attr = attr|merge({class: attr.class|default('btn-subtle theme-primary')}) -%}
+    {{- block('button_widget') -}}
+{%- endblock submit_widget -%}
+
+{%- block checkbox_radio_label -%}
+    {%- if widget is defined -%}
+        {%- set label_class = (label_attr.class|default('') ~ ' ' ~ parent_label_class|default(''))|replace({
+            'checkbox-inline': '',
+            'radio-inline': '',
+            'checkbox-switch': '',
+        })|trim -%}
+        {%- if is_button -%}
+            {%- set label_class = 'btn-check ' ~ (label_class ?: 'btn-outline theme-secondary') -%}
+        {%- endif -%}
+        {%- if label_required ?? required -%}
+            {%- set label_class = (label_class ~ ' required')|trim -%}
+        {%- endif -%}
+        {%- set label_attr = label_attr|merge({for: id, class: label_class}) -%}
+        <label{% with {attr: label_attr} %}{{ block('attributes') }}{% endwith %}>
+            {{- widget -}}
+            {%- if label is not same as(false) -%}
+                {{- block('form_label_content') -}}
+            {%- endif -%}
+        </label>
+    {%- endif -%}
+{%- endblock checkbox_radio_label -%}
+
+{%- block form_row_render -%}
+    {%- if compound is defined and compound -%}
+        {%- set element = 'fieldset' -%}
+    {%- endif -%}
+    {%- set row_class = row_class|default(row_attr.class|default('mb-5')|trim) -%}
+    <{{ element|default('div') }}{% with {attr: row_attr|merge({class: row_class})} %}{{ block('attributes') }}{% endwith %}>
+        {{- form_label(form) -}}
+        {{- form_widget(form, widget_attr) -}}
+        {{- form_help(form) -}}
+        {{- form_errors(form) -}}
+    </{{ element|default('div') }}>
+{%- endblock form_row_render -%}
+
+{%- block button_row -%}
+    {%- set row_attr = row_attr|merge({class: row_attr.class|default('mb-5')}) -%}
+    {{- parent() -}}
+{%- endblock button_row -%}
+
+{%- block form_errors -%}
+    {%- for error in errors -%}
+        <div class="{{ form is rootform ? 'alert theme-danger mb-5' : 'invalid-feedback d-block' }}" id="{{ id ~ '_error' ~ loop.index }}">{{ error.message }}</div>
+    {%- endfor -%}
+{%- endblock form_errors -%}
+
+{%- block textarea_widget -%}
+    <div {{ stimulus_controller('markdown') }} data-live-ignore id="{{ id }}_editor">
+        {%- set attr = attr|merge({'data-markdown-target': 'textarea'}) -%}
+        {{- parent() -}}
+    </div>
+{%- endblock textarea_widget -%}
+
+{%- block date_widget -%}
+    {%- if widget == 'single_text' -%}
+        <div class="form-control form-adorn{{ valid ? '' : ' is-invalid' }}" {{ stimulus_controller('datepicker') }}>
+            <input type="hidden" name="{{ full_name }}" value="{{ value }}" data-datepicker-target="value"{{ disabled ? ' disabled' }}>
+            <span class="form-adorn-icon">{{ ux_icon('bi:calendar3') }}</span>
+            <input type="text" class="form-ghost" id="{{ id }}" autocomplete="off" data-datepicker-target="display" data-live-ignore{{ disabled ? ' disabled' }}{{ required ? ' required' }}>
+        </div>
+    {%- else -%}
+        {{- parent() -}}
+    {%- endif -%}
+{%- endblock date_widget -%}
