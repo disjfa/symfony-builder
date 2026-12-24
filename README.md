@@ -86,10 +86,11 @@ convention of this project, and names a file to use as the example.
 
 ### Skills
 
-| Skill         | What it does                                                                  |
-| ------------- | ----------------------------------------------------------------------------- |
-| `crud`        | Adds an entity with a form, a list, an archive, access checks and tests       |
-| `bootstrap-*` | Five skills of the Bootstrap project about version 6, installed in `.agents/` |
+| Skill         | What it does                                                                     |
+| ------------- | -------------------------------------------------------------------------------- |
+| `start`       | Starts with a conversation about your work, to find out together what would help |
+| `crud`        | Adds an entity with a form, a list, an archive, access checks and tests          |
+| `bootstrap-*` | Five skills of the Bootstrap project about version 6, installed in `.agents/`    |
 
 Start a skill by its name, for example `/crud Customer name:string email:string`, or
 describe what you need.
